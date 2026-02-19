@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Katanya Mau Nyamperin 🤨</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  text-align:center;
+  font-family:sans-serif;
+  background:linear-gradient(45deg,#ffdde1,#ee9ca7,#fad0c4,#ffd1ff);
+  background-size:400% 400%;
+  animation:bg 8s ease infinite;
+  overflow:hidden;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.card{
+  background:white;
+  width:85%;
+  max-width:350px;
+  margin:100px auto;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+#text{
+  margin-top:15px;
+  font-size:15px;
+  min-height:120px;
+  white-space:pre-line;
+}
+
+.emoji{
+  position:fixed;
+  top:-10px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Katanya dulu mau nyamperin 😌</h2>
+
+  <p>Masih inget nggak janji itu? 🤨</p>
+
+  <button onclick="showText()">Klik kalau masih inget 🤭</button>
+
+  <div id="text"></div>
+</div>
+
+<script>
+
+function showText(){
+  const message = `Katanya mau nyamperin...
+Katanya mau ngajak jalan jalan...
+Katanya mau kenalin ke ibuk...😭🤣
+
+Tapi kok yang dateng cuma kenangan ya? 😭🤣
+
+chill bro
+ini cuma bercanda...
+
+Atau jangan-jangan sok sok an lupaa 🤔🚗
+
+Hehe ✨`;
+
+  let i = 0;
+  const speed = 40;
+
+  function typing(){
+    if(i < message.length){
+      document.getElementById("text").innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+function createEmoji(){
+  const el=document.createElement("div");
+  el.className="emoji";
+  const emojis=["😂","🤡","🚗","😌","🤣","💐"];
+  el.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(Math.random()*25+15)+"px";
+  el.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>{el.remove();},5000);
+}
+
+setInterval(createEmoji,300);
+
+</script>
+
+</body>
+</html>
